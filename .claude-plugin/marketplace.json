@@ -39,11 +39,11 @@
       ]
     },
     {
-      "name": "working-with-agents",
-      "source": "./plugins/working-with-agents",
+      "name": "agent-ops",
+      "source": "./plugins/agent-ops",
       "description": "Run agents well: hand work to a fresh thread, preflight logins before a task, capture a workflow as a skill, and keep a project brain.",
       "version": "1.0.0",
-      "category": "working-with-agents",
+      "category": "agent-ops",
       "tags": [
         "agents",
         "handoff",
