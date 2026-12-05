@@ -97,11 +97,17 @@ Simple mode skips this whole step. `/ship quick` does too.
 - Proof goes in the PR body. A sensitive PR without proof is not ready.
 
 ## 5. Push
+- Keep the PR to one small change. Split a large change before you open it.
+- Right before the push, run `git fetch && git rebase origin/main` (use the
+  repo's default branch) and fix conflicts there, not after CI starts.
+- Before you edit a shared file, claim the area in the project room or channel,
+  so two agents do not edit it at once.
 - `git push -u origin <branch>`.
 
 ## 6. Open PR
 - `gh pr create` with what changed and why. Use the repo template if one
   exists.
+- Turn on auto-merge as soon as the PR opens (low risk; see step 8).
 
 ## 7. Handle bot reviews  (simple: skip)
 - Do not wait for CodeRabbit, Gemini, or Greptile. If their comments are
@@ -114,14 +120,17 @@ Simple mode skips this whole step. `/ship quick` does too.
   `gh pr merge <pr> --auto --squash` (or `--merge` when the repo says so).
   GitHub merges when the required checks pass. When the repo has no required
   checks, the same command merges at once.
+- Stay with the PR until it merges: watch its checks, fix a failure and push,
+  rebase on a conflict. Give up after 30 minutes and say why (what failed,
+  what you tried). Do not hand back an open PR as done.
 - Never wait for CI in a foreground loop (`sleep`, `until`, repeated
   `gh pr checks`). Start ONE background watch and keep working or end the turn:
   `gh pr checks <pr> --watch --fail-fast --interval 30` as a background command,
   or `watch_pull_request` in T3. Its end wakes you.
 - A required check fails: read the log (`gh run view <id> --log-failed`), fix,
   push. A flake gets one `gh run rerun <id> --failed`. A failure in files the PR
-  does not touch comes from main: fix main in its own PR. Never stop to ask
-  "merge anyway?".
+  does not touch comes from the default branch: fix it in its own PR. Never stop
+  to ask "merge anyway?".
 - Sensitive: do not merge. Report the PR link, what it changes in plain words,
   the proof, and what the auditors found. The reviewer approves and merges.
 - Fix what you can first: a conflict, a red check, a bot finding. Stop only
