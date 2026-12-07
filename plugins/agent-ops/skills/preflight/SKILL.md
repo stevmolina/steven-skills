@@ -32,6 +32,10 @@ build, the dev server port free.
   gateway, a logged-in browser for pages behind the user's login, a
   full-machine tool. Most "missing" access is already there.
 - Install a missing CLI yourself.
+- A browser sign-in, an "Approve" or "Create" button or a permission prompt is not
+  missing access. If the agent has a signed-in browser or computer use, do it now
+  ("Continue with Google", the saved password, the click). Only a password no browser
+  saved, a 2FA code, a fingerprint or a payment goes on the ask list.
 
 ## 3. Ask once, for everything missing
 

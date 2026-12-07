@@ -31,7 +31,9 @@ Sensitive work stops at a PR for a human to approve:
 ## 0. Preflight and size
 
 Run the `preflight` skill first when the task needs anything outside this repo
-(a login, a secret, a deploy host). Ask for every missing login once, now.
+(a login, a secret, a deploy host). Do sign-ins and approve clicks yourself in the
+user's signed-in browser or with computer use. Ask once, now, only for what no machine
+holds: an unsaved password, a 2FA code, a payment.
 
 Then size the work.
 
